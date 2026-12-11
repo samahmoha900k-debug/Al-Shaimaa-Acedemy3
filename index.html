@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Shimaa Academy | أكاديمية الشيماء التعليمية</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal for Arabic, Cinzel & Plus Jakarta Sans for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Islamic Geometric Subtle Pattern Background */
+        .islamic-pattern {
+            background-image: radial-gradient(#10b981 0.75px, transparent 0.75px), radial-gradient(#d97706 0.75px, #022c22 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .light-pattern {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+
+        /* Smooth Screen Transition */
+        #landing-screen {
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .landing-hidden {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. LANDING SCREEN (الواجهة الأولى)                                     -->
+    <!-- ===================================================================== -->
+    <section id="landing-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white px-6 overflow-hidden">
+        <!-- Decorative Ambient Glowing Orbs & Pattern -->
+        <div class="absolute inset-0 islamic-pattern opacity-15 pointer-events-none"></div>
+        <div class="absolute top-1/4 -left-20 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl animate-float pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-amber-500/20 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
+
+        <!-- Subtle Floating Educational / Islamic Icons -->
+        <div class="absolute top-16 right-12 md:right-28 text-emerald-400/25 text-4xl animate-float pointer-events-none">
+            <i class="fa-solid fa-book-quran"></i>
+        </div>
+        <div class="absolute bottom-24 left-12 md:left-32 text-amber-400/25 text-4xl animate-float-delayed pointer-events-none">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="absolute top-28 left-16 md:left-40 text-teal-300/20 text-3xl animate-pulse-slow pointer-events-none">
+            <i class="fa-solid fa-star-and-crescent"></i>
+        </div>
+
+        <!-- Main Center Content -->
+        <div class="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
+            <!-- Elegant Emblem -->
+            <div class="w-20 h-20 md:w-24 md:h-24 mb-8 rounded-3xl bg-gradient-to-tr from-amber-500 to-amber-300 p-[2px] shadow-2xl shadow-amber-500/20 animate-float">
+                <div class="w-full h-full bg-emerald-950 rounded-[22px] flex items-center justify-center">
+                    <i class="fa-solid fa-book-open-reader text-3xl md:text-4xl text-amber-400"></i>
+                </div>
+            </div>
+
+            <!-- English Academy Name ONLY -->
+            <h1 dir="ltr" class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-amber-300 drop-shadow-sm mb-4">
+                Al-Shimaa Academy
+            </h1>
+
+            <!-- Decorative Divider Line -->
+            <div class="flex items-center justify-center gap-3 my-6 w-48">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-amber-400/70"></span>
+                <i class="fa-solid fa-diamond text-amber-400 text-xs"></i>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-amber-400/70"></span>
+            </div>
+
+            <!-- Interactive CTA Prompt -->
+            <button onclick="enterPortal()" class="group relative mt-4 inline-flex items-center gap-3 px-8 py-4 sm:px-10 sm:py-5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-emerald-950 font-cairo font-extrabold text-lg sm:text-xl shadow-xl shadow-amber-500/25 hover:shadow-amber-400/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                <span>هل تريد التعرف علي أكثر؟</span>
+                <span class="w-8 h-8 rounded-full bg-emerald-950/15 flex items-center justify-center group-hover:-translate-x-1 transition-transform">
+                    <i class="fa-solid fa-arrow-left text-base"></i>
+                </span>
+            </button>
+
+            <!-- Design Director Credit + Attached Poster Showcase (FIRST PAGE ONLY) -->
+            <div class="mt-7 pt-5 border-t border-emerald-700/40 flex flex-col items-center gap-3.5 animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-950/85 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-md">
+                    <i class="fa-solid fa-pen-nib text-amber-400 text-xs"></i>
+                    <span>مدير التصميم:</span>
+                    <span dir="ltr" class="font-cinzel text-amber-300 font-extrabold tracking-wide">Eyad Haitham</span>
+                </div>
+
+                <!-- Royal Navy & Gold Framed Poster Card -->
+                <button type="button" onclick="openPosterModal()" title="اضغط لتكبير بوستر مدير التصميم" class="group relative p-2.5 rounded-3xl bg-gradient-to-b from-[#0a1128] to-[#040711] border-2 border-amber-400/70 shadow-2xl shadow-amber-500/20 hover:border-amber-300 hover:scale-[1.03] transition-all duration-300 focus:outline-none cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl">
+                        <img
+                            src="watermarked_img_11706270010137831147.jpg"
+                            alt="بوستر مدير التصميم إياد هيثم - مطور برامج ومصمم تطبيقات محترف"
+                            class="max-w-[230px] sm:max-w-[270px] w-full h-auto rounded-2xl object-contain block"
+                            onerror="this.src='https://placehold.co/400x530/0a1128/fbbf24?text=Eyad+Haitham+Poster'"
+                        />
+                        <div class="absolute bottom-2.5 inset-x-2.5 py-1.5 px-3 rounded-xl bg-[#040711]/85 backdrop-blur-md border border-amber-400/40 text-amber-200 text-[11px] font-bold flex items-center justify-center gap-1.5 opacity-95 group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>اضغط لتكبير البوستر</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Subtle Footer on Landing -->
+        <div class="absolute bottom-3 text-emerald-300/60 text-xs font-jakarta tracking-widest">
+            LEARN • GROW • EXCEL
+        </div>
+    </section>
+
+    <!-- Full-Screen Lightbox Modal for Design Director Poster (Landing Screen Only) -->
+    <div id="poster-lightbox-modal" onclick="closePosterModal()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#040711]/90 backdrop-blur-lg p-4 sm:p-6">
+        <div onclick="event.stopPropagation()" class="relative max-w-md w-full rounded-3xl bg-gradient-to-b from-[#0a1128] to-[#040711] border-2 border-amber-400/80 p-3 sm:p-4 shadow-2xl space-y-3 animate-fade-in-up">
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-extrabold">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>مدير التصميم — إياد هيثم (Eyad Haitham)</span>
+                </div>
+                <button type="button" onclick="closePosterModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-500 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <img
+                src="watermarked_img_11706270010137831147.jpg"
+                alt="بوستر مدير التصميم إياد هيثم بالحجم الكامل"
+                class="w-full max-h-[75vh] rounded-2xl object-contain mx-auto border border-amber-400/30"
+                onerror="this.src='https://placehold.co/600x800/0a1128/fbbf24?text=Eyad+Haitham'"
+            />
+        </div>
+    </div>
+            </div>
+        </div>
+
+        <!-- Subtle Footer on Landing -->
+        <div class="absolute bottom-4 text-emerald-300/60 text-xs font-jakarta tracking-widest">
+            LEARN • GROW • EXCEL
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN MULTI-PAGE PORTAL (البوابة التفاعلية الرئيسية)                -->
+    <!-- ===================================================================== -->
+    <div id="main-portal" class="hidden min-h-screen flex flex-col light-pattern">
+        
+        <!-- Sticky Top Navigation Bar -->
+        <header class="sticky top-0 z-40 glass-nav shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-2">
+                <!-- Brand Logo (Click returns to Landing Screen) -->
+                <button onclick="backToLanding()" title="العودة للواجهة الرئيسية" class="flex items-center gap-3 text-right group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-900 text-amber-300 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-book-open-reader text-lg"></i>
+                    </div>
+                    <div>
+                        <div dir="ltr" class="font-cinzel font-bold text-sm sm:text-base text-emerald-950 leading-tight">Al-Shimaa Academy</div>
+                        <div class="text-[11px] font-semibold text-emerald-700">أكاديمية الشيماء التعليمية أونلاين</div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-emerald-50/90 p-1.5 rounded-2xl border border-emerald-100">
+                    <button onclick="switchPage('home')" data-nav="home" class="nav-btn active px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-emerald-700 text-white shadow-sm">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية والرسالة</span>
+                    </button>
+                    <button onclick="switchPage('programs')" data-nav="programs" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-100/70 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>البرامج والدورات</span>
+                    </button>
+                    <button onclick="switchPage('why-us')" data-nav="why-us" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-100/70 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-award"></i>
+                        <span>لماذا تختارنا؟</span>
+                    </button>
+                    <button onclick="switchPage('booking')" data-nav="booking" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-100/70 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>الحجز والتواصل</span>
+                    </button>
+                </nav>
+
+                <!-- Quick WhatsApp Header CTA -->
+                <a href="https://wa.me/201028556348" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">تواصل واتساب</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-12">
+
+            <!-- ============================================================= -->
+            <!-- PAGE 1: الرئيسية والرسالة (Welcome & Mission)                 -->
+            <!-- ============================================================= -->
+            <div id="page-home" class="page-section active space-y-8">
+                <!-- Hero Welcome Card -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white p-7 sm:p-12 shadow-xl">
+                    <div class="absolute inset-0 islamic-pattern opacity-10 pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -left-16 w-64 h-64 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <div class="relative z-10 max-w-3xl space-y-5">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-amber-300 text-xs sm:text-sm font-bold">
+                            <span>💚</span>
+                            <span>أهلًا وسهلًا بكم في Al-Shimaa Academy</span>
+                            <span>💚</span>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-4xl md:text-5xl font-black leading-snug">
+                            أكاديمية الشيماء التعليمية <span class="text-amber-300">أونلاين</span> 📚
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-emerald-50/95 leading-relaxed font-medium">
+                            يسعدنا أن نرحب بكم في أكاديميتنا، حيث نؤمن أن <span class="text-amber-300 font-bold">العلم رحلة جميلة</span>، وأن لكل إنسان الحق في التعلم والتطور والتميز، في أي عمر ومن أي مكان 🌸.
+                        </p>
+
+                        <!-- Motto Banner -->
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
+                            <span dir="ltr" class="px-4 py-1.5 rounded-xl bg-amber-400 text-emerald-950 font-jakarta font-bold text-sm tracking-wide shadow">
+                                🌿 Learn • Grow • Excel
+                            </span>
+                            <span class="px-4 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-100 text-sm font-bold">
+                                💚 معًا نحو مستقبل أفضل، وبالعلم نرتقي 💚
+                            </span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 flex flex-wrap gap-3">
+                            <button onclick="switchPage('programs')" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>استكشف برامجنا ودوراتنا</span>
+                            </button>
+                            <button onclick="switchPage('booking')" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-gift text-amber-300"></i>
+                                <span>احجز حصة تقييم مجانية</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Intensive Courses Banner (الدورات المكثفة الجديدة - لمدة شهرين) -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold border border-amber-200">
+                                🔥 جديد الأكاديمية • دورات مكثفة
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-black text-emerald-950">الدورات المكثفة لمدة شهرين</h3>
+                        </div>
+                        <button onclick="switchPage('programs'); filterPrograms('intensive');" class="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1">
+                            <span>عرض جميع البرامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Intensive Course 1: سورة البقرة بتدبر الآيات -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-md border-2 border-amber-300/70 bg-gradient-to-br from-white via-amber-50/30 to-emerald-50/40 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 text-emerald-950 text-xs font-extrabold shadow-sm">
+                                دورة مكثفة • شهران
+                            </div>
+                            <div class="space-y-3">
+                                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center text-2xl shadow">
+                                    🕌
+                                </div>
+                                <h4 class="text-xl font-extrabold text-emerald-950 pt-1">
+                                    دورة مكثفة لحفظ سورة البقرة بتدبر الآيات
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-amber-600 mt-1"></i>
+                                        <span>خطة حفظ يومية وأسبوعية منظمة لإتمام حفظ سورة البقرة كاملة خلال شهرين.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-amber-600 mt-1"></i>
+                                        <span>فهم معاني الكلمات وتدبر الآيات لربط الحفظ بالفهم والعمل.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-amber-600 mt-1"></i>
+                                        <span>مراجعة وتثبيت مستمر لضمان عدم النسيان.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button onclick="bookProgram('دورة مكثفة: حفظ سورة البقرة بتدبر الآيات (شهران)')" class="mt-5 w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-extrabold text-sm shadow transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-calendar-check text-amber-300"></i>
+                                <span>احجز مقعدك الآن</span>
+                            </button>
+                        </div>
+
+                        <!-- Intensive Course 2: التجويد لمدة شهرين -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-md border-2 border-emerald-300/70 bg-gradient-to-br from-white via-emerald-50/30 to-teal-50/40 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
+                                دورة مكثفة • شهران
+                            </div>
+                            <div class="space-y-3">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500 text-emerald-950 flex items-center justify-center text-2xl shadow">
+                                    🎙️
+                                </div>
+                                <h4 class="text-xl font-extrabold text-emerald-950 pt-1">
+                                    دورة مكثفة للتجويد (لمدة شهرين)
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                        <span>شرح مبسط وشامل لأحكام التجويد النظرية والتطبيقية خلال شهرين.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                        <span>تصحيح التلاوة عمليًا وضبط مخارج الحروف وصفاتها.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                        <span>تدريبات عملية مكثفة على القراءة الصحيحة المتقنة.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button onclick="bookProgram('دورة مكثفة: التجويد (شهران)')" class="mt-5 w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-emerald-950 font-extrabold text-sm shadow transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>احجز مقعدك الآن</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission & Quick Overview Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Our Mission Card -->
+                    <div class="md:col-span-2 glass-card rounded-3xl p-7 shadow-md border border-emerald-100 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-emerald-600 to-amber-500"></div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                                    🤍
+                                </div>
+                                <div>
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950">رسالتنا في الأكاديمية</h3>
+                                    <p class="text-xs text-emerald-600 font-semibold">رؤية تربوية وتعليمية متكاملة</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-700 text-base sm:text-lg leading-relaxed bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100/80">
+                                "أن نجعل التعلم رحلة ممتعة ومثمرة، وأن نساعد كل طالب على اكتشاف قدراته وتحقيق أهدافه، خطوة بخطوة."
+                            </p>
+                        </div>
+
+                        <div class="mt-6 flex flex-wrap gap-2 text-xs font-bold text-emerald-800">
+                            <button type="button" onclick="copyText('#Al_Shimaa_Academy', 'تم نسخ الهاشتاج #Al_Shimaa_Academy')" class="px-3 py-1.5 rounded-lg bg-emerald-100/80 hover:bg-emerald-200/80 transition-colors cursor-pointer">#Al_Shimaa_Academy</button>
+                            <button type="button" onclick="copyText('#أكاديمية_الشيماء', 'تم نسخ الهاشتاج #أكاديمية_الشيماء')" class="px-3 py-1.5 rounded-lg bg-emerald-100/80 hover:bg-emerald-200/80 transition-colors cursor-pointer">#أكاديمية_الشيماء</button>
+                            <button type="button" onclick="copyText('#القرآن_الكريم', 'تم نسخ الهاشتاج #القرآن_الكريم')" class="px-3 py-1.5 rounded-lg bg-emerald-100/80 hover:bg-emerald-200/80 transition-colors cursor-pointer">#القرآن_الكريم</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Tracks Preview Card -->
+                    <div class="glass-card rounded-3xl p-7 shadow-md border border-amber-100 bg-gradient-to-b from-amber-50/60 to-white flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">
+                                🎓
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">مساراتنا ودوراتنا التعليمية</h3>
+                            <ul class="space-y-2 text-sm font-semibold text-slate-700 pt-1">
+                                <li class="flex items-center gap-2"><span class="text-amber-600">🕌</span> دورة حفظ سورة البقرة بتدبر (شهران)</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">🎙️</span> دورة التجويد المكثفة (شهران)</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">📖</span> القرآن الكريم وعلومه</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">🕋</span> العلوم الشرعية (عقيدة • تفسير • حديث • فقه)</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">🌱</span> التأسيس بنور البيان</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✏️</span> اللغة العربية والإنجليزية</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">🔢</span> تأسيس الرياضيات للأطفال</li>
+                            </ul>
+                        </div>
+                        <button onclick="switchPage('programs')" class="mt-6 w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>التفاصيل الكاملة للبرامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- PAGE 2: برامجنا ودوراتنا التعليمية (Educational Programs)       -->
+            <!-- ============================================================= -->
+            <div id="page-programs" class="page-section space-y-6">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                        🎓 ماذا نقدم في أكاديمية الشيماء؟
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-emerald-950">البرامج والدورات التعليمية</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        خطط دراسية ودورات مكثفة مدروسة تناسب جميع الأعمار والمستويات، اختر البرنامج المناسب واحجز حصتك المجانية الآن.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                    <button onclick="filterPrograms('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm transition-all">
+                        الكل (8 برامج ودورات)
+                    </button>
+                    <button onclick="filterPrograms('intensive')" data-filter="intensive" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 transition-all">
+                        🔥 الدورات المكثفة (شهرين)
+                    </button>
+                    <button onclick="filterPrograms('quran-noor')" data-filter="quran-noor" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 transition-all">
+                        📖 القرآن والعلوم الشرعية
+                    </button>
+                    <button onclick="filterPrograms('lang-math')" data-filter="lang-math" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 transition-all">
+                        🌍 اللغات والرياضيات
+                    </button>
+                </div>
+
+                <!-- Programs Grid -->
+                <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+                    
+                    <!-- Intensive Course 1: حفظ سورة البقرة بتدبر الآيات -->
+                    <div data-category="intensive" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border-2 border-amber-300/80 hover:border-amber-500 transition-all flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold shadow-sm">
+                            دورة مكثفة • شهران
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-amber-300 flex items-center justify-center text-2xl shadow">
+                                    🕌
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-amber-700">دورة مكثفة</span>
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-emerald-950">حفظ سورة البقرة بتدبر الآيات</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>خطة حفظ يومية وأسبوعية منظمة لإتمام حفظ سورة البقرة كاملة خلال شهرين.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>فهم معاني الكلمات وتدبر الآيات لربط الحفظ بالفهم والعمل.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>مراجعة وتثبيت مستمر لضمان عدم النسيان.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('دورة مكثفة: حفظ سورة البقرة بتدبر الآيات (شهران)')" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-bold text-sm shadow transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Intensive Course 2: إتقان أحكام التجويد -->
+                    <div data-category="intensive" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border-2 border-emerald-300/80 hover:border-emerald-500 transition-all flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
+                            دورة مكثفة • شهران
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-400 text-emerald-950 flex items-center justify-center text-2xl shadow">
+                                    🎙️
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-700">دورة مكثفة</span>
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-emerald-950">إتقان أحكام التجويد (شهران)</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                    <span>شرح مبسط وشامل لأحكام التجويد النظرية والتطبيقية خلال شهرين.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                    <span>تصحيح التلاوة عمليًا وضبط مخارج الحروف وصفاتها.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                    <span>تدريبات عملية مكثفة على القراءة الصحيحة المتقنة.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('دورة مكثفة: التجويد (شهران)')" class="mt-6 w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm shadow transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Program 1: القرآن الكريم وعلومه -->
+                    <div data-category="quran-noor" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border border-emerald-200/80 hover:border-emerald-500 transition-all flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                            المسار الأساسي ✨
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 text-amber-300 flex items-center justify-center text-2xl shadow">
+                                    📖
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-600">أولًا</span>
+                                    <h3 class="text-xl font-extrabold text-emerald-950">القرآن الكريم وعلومه</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium mt-3">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span>تحفيظ القرآن الكريم بخطة واضحة تناسب مستوى كل طالب.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span>مراجعة القرآن وتثبيت الحفظ بانتظام.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span>تصحيح التلاوة عمليًا وضبط مخارج الحروف وأحكام التجويد.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span>برامج إعداد الخاتمين والتجهيز للإجازة القرآنية.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-amber-50/80 border border-amber-200/60 p-2.5 rounded-xl">
+                                    <i class="fa-solid fa-award text-amber-600 mt-1"></i>
+                                    <span class="font-bold text-emerald-950 text-xs">مسار الإجازات القرآنية وفق الشروط والضوابط المعتمدة بالأكاديمية.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('القرآن الكريم وعلومه')" class="mt-6 w-full py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Program 2: التأسيس بنور البيان -->
+                    <div data-category="quran-noor" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border border-emerald-100 hover:border-emerald-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl">
+                                    🌱
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-teal-600">ثانيًا</span>
+                                    <h3 class="text-xl font-extrabold text-slate-900">التأسيس بنور البيان</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                    <span>تأسيس الأطفال في القراءة الصحيحة.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                    <span>تعليم الحروف والحركات والمدود.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                    <span>التدريب على التهجئة ومخارج الحروف.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                                    <span>بناء مهارات القراءة خطوة بخطوة.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('التأسيس بنور البيان')" class="mt-6 w-full py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Program 3: اللغة العربية -->
+                    <div data-category="lang-math" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border border-emerald-100 hover:border-emerald-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">
+                                    ✏️
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-amber-600">ثالثًا</span>
+                                    <h3 class="text-xl font-extrabold text-slate-900">اللغة العربية</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>تأسيس القراءة والكتابة بإتقان.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>تعليم النحو والإملاء بأسلوب مبسط.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>شرح القواعد وتبسيطها للمتعلمين.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                                    <span>متابعة المناهج الدراسية أولًا بأول.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('اللغة العربية')" class="mt-6 w-full py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Program 4: اللغة الإنجليزية -->
+                    <div data-category="lang-math" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border border-emerald-100 hover:border-emerald-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl">
+                                    🌍
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-sky-600">رابعًا</span>
+                                    <h3 class="text-xl font-extrabold text-slate-900">اللغة الإنجليزية</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-sky-600 mt-1"></i>
+                                    <span>تأسيس الحروف والأصوات (Phonics).</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-sky-600 mt-1"></i>
+                                    <span>تنمية مهارات القراءة والكتابة.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-sky-600 mt-1"></i>
+                                    <span>شرح القواعد والمناهج الدراسية.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-sky-600 mt-1"></i>
+                                    <span>التدريب العملي على المحادثة.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('اللغة الإنجليزية')" class="mt-6 w-full py-3 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Program 5: تأسيس الرياضيات للأطفال -->
+                    <div data-category="lang-math" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border border-emerald-100 hover:border-emerald-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">
+                                    🔢
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-600">خامسًا</span>
+                                    <h3 class="text-xl font-extrabold text-slate-900">تأسيس الرياضيات للأطفال</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-indigo-600 mt-1"></i>
+                                    <span>تبسيط المفاهيم الحسابية للأطفال.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-indigo-600 mt-1"></i>
+                                    <span>تأسيس المهارات الرياضية الأساسية.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-indigo-600 mt-1"></i>
+                                    <span>التدريب والتطبيق بأسلوب ممتع وميسر.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('تأسيس الرياضيات للأطفال')" class="mt-6 w-full py-3 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Program 6: العلوم الشرعية (عقيدة • تفسير • حديث • فقه) -->
+                    <div data-category="quran-noor" class="program-card glass-card rounded-3xl p-6 sm:p-7 shadow-md border-2 border-emerald-200 hover:border-amber-400 transition-all flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                            عقيدة • تفسير • حديث • فقه
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-900 text-amber-300 flex items-center justify-center text-2xl shadow">
+                                    🕋
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-700">سادسًا</span>
+                                    <h3 class="text-xl font-extrabold text-emerald-950">العلوم الشرعية</h3>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span><strong>العقيدة:</strong> العقيدة الإسلامية الميسرة وترسيخ أركان الإيمان.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span><strong>التفسير:</strong> التفسير الميسر وفهم معاني آيات القرآن الكريم.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span><strong>الحديث:</strong> الحديث النبوي الشريف وحفظ الأربعين النووية وشرحها.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                    <span><strong>الفقه:</strong> الفقه الميسر (أحكام الطهارة والصلاة والصيام والآداب الإسلامية).</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="bookProgram('العلوم الشرعية (عقيدة • تفسير • حديث • فقه)')" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-800 hover:from-emerald-900 hover:to-teal-900 text-white font-bold text-sm shadow transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذا البرنامج</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- PAGE 3: لماذا تختار Al-Shimaa Academy؟ (Why Choose Us)        -->
+            <!-- ============================================================= -->
+            <div id="page-why-us" class="page-section space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                        💫 مميزات الدراسة معنا
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-emerald-950">لماذا تختار Al-Shimaa Academy؟</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        نحرص على توفير بيئة تعليمية تجمع بين الجودة والمرونة والاهتمام الفردي بكل طالب.
+                    </p>
+                </div>
+
+                <!-- 6 Original Features Grid (Verbatim) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl shrink-0">🌷</div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">مدرسون متخصصون.</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">نخبة من المعلمين والمعلمات ذوي الخبرة والكفاءة في التعليم أونلاين.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shrink-0">🌷</div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">حصص أونلاين من منزلك.</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">تعلّم في أي وقت ومن أي مكان بكل راحة وأمان دون عناء المواصلات.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl shrink-0">🌷</div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">برامج تعليمية تناسب مختلف الأعمار والمستويات.</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">خطط مرنة مصممة للأطفال والناشئة والكبار من المبتدئ حتى الإتقان.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl shrink-0">🌷</div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">متابعة فردية لكل طالب.</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">اهتمام كامل بمستوى كل طالب وتوجيهه خطوة بخطوة لضمان أفضل نتيجة.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl shrink-0">🌷</div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">تقييمات وتقارير دورية لمتابعة التقدم.</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">اختبارات وتقارير منتظمة توضح مستوى التطور ونقاط القوة والتحسين.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shrink-0">🌷</div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">تعليم منظم وميسر دون ضغط أو تعقيد.</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">أسلوب تربوي محبب يجعل رحلة التعلم ممتعة ومثمرة بعيدًا عن التوتر.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- PAGE 4: الحجز والتواصل (Registration & Contact)               -->
+            <!-- ============================================================= -->
+            <div id="page-booking" class="page-section space-y-6">
+                <!-- Header Banner -->
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                        📩 باب التسجيل مفتوح الآن!
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-emerald-950">احجز حصة تقييم مجانية لتحديد المستوى</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        املأ البيانات التالية وسيتم تجهيز رسالة الحجز وإرسالها مباشرة عبر الواتساب للتنسيق وتحديد الموعد المناسب.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+                    <!-- Booking Form (3 Columns) -->
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="lg:col-span-3 glass-card rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-100 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="student-name" class="block text-sm font-bold text-slate-800 mb-1.5">اسم الطالب / ولي الأمر *</label>
+                                <input type="text" id="student-name" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm bg-white">
+                            </div>
+                            <div>
+                                <label for="student-age" class="block text-sm font-bold text-slate-800 mb-1.5">العمر أو المرحلة الدراسية *</label>
+                                <input type="text" id="student-age" required placeholder="مثال: 8 سنوات / الصف الثالث" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="selected-track" class="block text-sm font-bold text-slate-800 mb-1.5">البرنامج التعليمي المطلوب *</label>
+                            <select id="selected-track" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm bg-white font-semibold text-emerald-950">
+                                <option value="دورة مكثفة: حفظ سورة البقرة بتدبر الآيات (شهران)">🕌 دورة مكثفة: حفظ سورة البقرة بتدبر الآيات (شهران)</option>
+                                <option value="دورة مكثفة: التجويد (شهران)">🎙️ دورة مكثفة: التجويد (شهران)</option>
+                                <option value="القرآن الكريم وعلومه">📖 أولًا: القرآن الكريم وعلومه</option>
+                                <option value="التأسيس بنور البيان">🌱 ثانيًا: التأسيس بنور البيان</option>
+                                <option value="اللغة العربية">✏️ ثالثًا: اللغة العربية</option>
+                                <option value="اللغة الإنجليزية">🌍 رابعًا: اللغة الإنجليزية</option>
+                                <option value="تأسيس الرياضيات للأطفال">🔢 خامسًا: تأسيس الرياضيات للأطفال</option>
+                                <option value="العلوم الشرعية (عقيدة • تفسير • حديث • فقه)">🕋 سادسًا: العلوم الشرعية (عقيدة • تفسير • حديث • فقه)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="whatsapp-target" class="block text-sm font-bold text-slate-800 mb-1.5">اختر رقم الواتساب للإرسال المباشر</label>
+                            <select id="whatsapp-target" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm bg-white font-semibold text-emerald-950">
+                                <option value="201028556348">📱 الرقم الأول: 01028556348</option>
+                                <option value="201028551570">📱 الرقم الثاني: 01028551570</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="student-notes" class="block text-sm font-bold text-slate-800 mb-1.5">ملاحظات إضافية أو المواعيد المناسبة (اختياري)</label>
+                            <textarea id="student-notes" rows="3" placeholder="اكتب أي تفاصيل تود إخبارنا بها..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm bg-white"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button type="submit" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>إرسال طلب الحجز عبر واتساب</span>
+                            </button>
+                            <button type="button" onclick="copyBookingMessage()" class="py-3.5 px-5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ الرسالة</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Direct Contact & Telegram QR Card (2 Columns) -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <!-- Phone Numbers Box -->
+                        <div class="rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-white p-6 sm:p-7 shadow-lg space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-headset"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-extrabold">التواصل المباشر</h3>
+                                    <p class="text-xs text-emerald-200">يسعدنا الرد على جميع استفساراتكم</p>
+                                </div>
+                            </div>
+
+                            <!-- Number 2: 01028551570 -->
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] text-emerald-200 block">رقم التواصل (2)</span>
+                                        <span dir="ltr" class="text-lg sm:text-xl font-jakarta font-bold tracking-wider text-amber-300">01028551570</span>
+                                    </div>
+                                    <button type="button" onclick="copySpecificPhone('01028551570', this)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition-colors flex items-center gap-1.5">
+                                        <i class="fa-regular fa-copy"></i>
+                                        <span>نسخ</span>
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="https://wa.me/201028551570?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20Al-Shimaa%20Academy" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-base"></i>
+                                        <span>واتساب</span>
+                                    </a>
+                                    <a href="tel:01028551570" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <span>اتصال</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Telegram Barcode QR Card (@ALSHYMAA13) -->
+                        <div class="glass-card rounded-3xl p-6 border-2 border-sky-200 bg-gradient-to-b from-sky-50/70 to-white shadow-md text-center space-y-4">
+                            <div class="flex items-center justify-center gap-2 text-sky-700 font-extrabold text-base">
+                                <i class="fa-brands fa-telegram text-2xl text-[#229ED9]"></i>
+                                <span>التواصل عبر تليجرام (Telegram)</span>
+                            </div>
+
+                            <!-- Scannable QR Code Container -->
+                            <div class="mx-auto w-48 bg-white p-3.5 rounded-3xl shadow-md border border-slate-200 flex flex-col items-center">
+                                <div class="relative w-40 h-40 flex items-center justify-center">
+                                    <img
+                                        src="WhatsApp Image 2026-12-10 at 6.51.39 PM.jpeg"
+                                        alt="باركود تليجرام @ALSHYMAA13"
+                                        class="w-full h-full rounded-xl object-contain"
+                                        onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://t.me/ALSHYMAA13&margin=4'"
+                                    />
+                                </div>
+                                <div dir="ltr" class="mt-2 font-jakarta font-extrabold text-sm tracking-wide text-slate-900">
+                                    @ALSHYMAA13
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <a href="https://t.me/ALSHYMAA13" target="_blank" rel="noopener noreferrer" class="py-3 px-3 rounded-2xl bg-[#229ED9] hover:bg-[#1b8abf] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition-all">
+                                    <i class="fa-brands fa-telegram text-base"></i>
+                                    <span>فتح تليجرام</span>
+                                </a>
+                                <button type="button" onclick="copyText('@ALSHYMAA13', 'تم نسخ معرف تليجرام: @ALSHYMAA13')" class="py-3 px-3 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>نسخ المعرف</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Academy Motto Card -->
+                        <div class="glass-card rounded-3xl p-5 border border-emerald-100 text-center space-y-1">
+                            <div dir="ltr" class="font-cinzel font-bold text-emerald-900">🌿 Al-Shimaa Academy 🌿</div>
+                            <div dir="ltr" class="text-xs font-jakarta font-semibold text-amber-600">Learn • Grow • Excel</div>
+                            <p class="text-xs font-bold text-emerald-800 pt-1">💚 معًا نحو مستقبل أفضل، وبالعلم نرتقي 💚</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-emerald-100 py-5 px-4 text-center mb-16 md:mb-0">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p class="font-semibold text-emerald-900">© جميع الحقوق محفوظة لـ Al-Shimaa Academy</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 font-jakarta font-semibold">
+                    <a href="tel:01028556348" dir="ltr" class="text-emerald-700 hover:underline">01028556348</a>
+                    <span>•</span>
+                    <a href="tel:01028551570" dir="ltr" class="text-emerald-700 hover:underline">01028551570</a>
+                    <span>•</span>
+                    <a href="https://t.me/ALSHYMAA13" target="_blank" rel="noopener noreferrer" dir="ltr" class="text-sky-600 hover:underline">@ALSHYMAA13</a>
+                </div>
+                <p class="font-semibold text-emerald-800">🌿 Learn • Grow • Excel</p>
+            </div>
+        </footer>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-emerald-100 px-2 py-2 flex items-center justify-around shadow-lg">
+            <button onclick="switchPage('home')" data-nav="home" class="mobile-nav-btn active flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-emerald-700 font-extrabold text-[11px]">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button onclick="switchPage('programs')" data-nav="programs" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+                <span>البرامج</span>
+            </button>
+            <button onclick="switchPage('why-us')" data-nav="why-us" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <i class="fa-solid fa-award text-base"></i>
+                <span>مميزاتنا</span>
+            </button>
+            <button onclick="switchPage('booking')" data-nav="booking" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <i class="fa-solid fa-calendar-check text-base"></i>
+                <span>احجز الآن</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-notification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-emerald-950 text-white text-sm font-bold shadow-2xl border border-emerald-700">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-message">تم النسخ بنجاح!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Transition from Landing Screen to Main Portal
+        function enterPortal() {
+            const landing = document.getElementById('landing-screen');
+            const portal = document.getElementById('main-portal');
+            
+            landing.classList.add('landing-hidden');
+            setTimeout(() => {
+                landing.style.display = 'none';
+                portal.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Return to Landing Screen if user clicks the top logo
+        function backToLanding() {
+            const landing = document.getElementById('landing-screen');
+            const portal = document.getElementById('main-portal');
+            
+            portal.classList.add('hidden');
+            landing.style.display = 'flex';
+            // Force reflow
+            void landing.offsetWidth;
+            landing.classList.remove('landing-hidden');
+        }
+
+        // 2. Multi-Page Tab Switching
+        function switchPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target page
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update Desktop Nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('bg-emerald-700', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-emerald-900', 'hover:bg-emerald-100/70');
+                } else {
+                    btn.classList.remove('bg-emerald-700', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-emerald-900', 'hover:bg-emerald-100/70');
+                }
+            });
+
+            // Update Mobile Nav styling
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('text-emerald-700', 'font-extrabold', 'bg-emerald-50');
+                    btn.classList.remove('text-slate-500', 'font-bold');
+                } else {
+                    btn.classList.remove('text-emerald-700', 'font-extrabold', 'bg-emerald-50');
+                    btn.classList.add('text-slate-500', 'font-bold');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 3. Filter Programs in Page 2
+        function filterPrograms(category) {
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-emerald-700', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                } else {
+                    btn.classList.remove('bg-emerald-700', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                }
+            });
+
+            // Show/Hide program cards
+            document.querySelectorAll('.program-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. Pre-select Track and Go to Booking Page
+        function bookProgram(trackName) {
+            const selectEl = document.getElementById('selected-track');
+            if (selectEl) {
+                selectEl.value = trackName;
+            }
+            switchPage('booking');
+            showToast('تم اختيار مسار: ' + trackName);
+        }
+
+        // 5. Interactive Mini-Advisor in Page 3
+        function recommendTrack(type) {
+            const resultBox = document.getElementById('advisor-result');
+            const titleEl = document.getElementById('advisor-title');
+            const descEl = document.getElementById('advisor-desc');
+            const bookBtn = document.getElementById('advisor-book-btn');
+
+            const recommendations = {
+                baqarah: {
+                    title: '🕌 دورة مكثفة: حفظ سورة البقرة بتدبر الآيات (لمدة شهرين)',
+                    desc: 'خطة يومية وأسبوعية منظمة لإتمام حفظ سورة البقرة كاملة خلال شهرين مع فهم معاني الكلمات وتدبر الآيات والمراجعة المستمرة.',
+                    track: 'دورة مكثفة: حفظ سورة البقرة بتدبر الآيات (شهران)'
+                },
+                tajweed: {
+                    title: '🎙️ دورة مكثفة للتجويد (لمدة شهرين)',
+                    desc: 'شرح مبسط وشامل لأحكام التجويد النظرية والتطبيقية مع تصحيح التلاوة عمليًا وضبط مخارج الحروف وصفاتها خلال شهرين.',
+                    track: 'دورة مكثفة: التجويد (شهران)'
+                },
+                quran: {
+                    title: '📖 مسار القرآن الكريم وعلومه',
+                    desc: 'يشمل خطة حفظ مخصصة، تثبيت المراجعة، تصحيح التلاوة وأحكام التجويد، ومسار الإجازة القرآنية.',
+                    track: 'القرآن الكريم وعلومه'
+                },
+                sharia: {
+                    title: '🕋 مسار العلوم الشرعية (عقيدة • تفسير • حديث • فقه)',
+                    desc: 'دراسة ميسرة وشاملة للعقيدة الإسلامية والتفسير وحفظ الأربعين النووية وشرحها وأحكام الطهارة والصلاة والصيام.',
+                    track: 'العلوم الشرعية (عقيدة • تفسير • حديث • فقه)'
+                },
+                kids: {
+                    title: '🌱 التأسيس بنور البيان + 🔢 تأسيس الرياضيات',
+                    desc: 'نبدأ بتعليم الحروف والحركات والتهجئة الصحيحة خطوة بخطوة مع تبسيط المفاهيم الحسابية بأسلوب ممتع.',
+                    track: 'التأسيس بنور البيان'
+                },
+                school: {
+                    title: '✏️ اللغة العربية و 🌍 اللغة الإنجليزية',
+                    desc: 'تقوية شاملة في القراءة والكتابة والقواعد والمحادثة مع متابعة مستمرة للمناهج الدراسية.',
+                    track: 'اللغة الإنجليزية'
+                }
+            };
+
+            const chosen = recommendations[type];
+            if (chosen) {
+                titleEl.textContent = chosen.title;
+                descEl.textContent = chosen.desc;
+                bookBtn.onclick = () => bookProgram(chosen.track);
+                resultBox.classList.remove('hidden');
+            }
+        }
+
+        // Helper to build formatted booking message
+        function buildBookingMessage() {
+            const name = document.getElementById('student-name').value.trim() || 'غير محدد';
+            const age = document.getElementById('student-age').value.trim() || 'غير محدد';
+            const track = document.getElementById('selected-track').value;
+            const notes = document.getElementById('student-notes').value.trim();
+
+            let message = `السلام عليكم ورحمة الله وبركاته 🌿\n`;
+            message += `أرغب في حجز *حصة تقييم مجانية / التسجيل* في *Al-Shimaa Academy*:\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `🎂 *العمر / المرحلة:* ${age}\n`;
+            message += `📚 *البرنامج المطلوب:* ${track}\n`;
+            if (notes) {
+                message += `📝 *ملاحظات:* ${notes}\n`;
+            }
+            message += `\nفي انتظار تواصلكم لتحديد الموعد المناسب 💚`;
+            return message;
+        }
+
+        // 6. Handle Booking Form -> Open WhatsApp with Formatted Message
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            
+            const targetPhone = document.getElementById('whatsapp-target').value || '201028556348';
+            const message = buildBookingMessage();
+            const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
+            showToast('جاري تحويلك إلى واتساب لإرسال الطلب...');
+            
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            }, 600);
+        }
+
+        // Copy booking message fallback
+        function copyBookingMessage() {
+            const message = buildBookingMessage();
+            copyText(message, 'تم نسخ رسالة الحجز! يمكنك لصقها في واتساب مباشرة');
+        }
+
+        // Generic safe clipboard helper
+        function copyText(text, successMessage) {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast(successMessage);
+        }
+
+        // 7. Copy Specific Phone Number Safely (iFrame compatible)
+        function copySpecificPhone(phone, btnElement) {
+            copyText(phone, 'تم نسخ رقم التواصل: ' + phone);
+            if (btnElement) {
+                const span = btnElement.querySelector('span');
+                if (span) {
+                    const original = span.textContent;
+                    span.textContent = 'تم!';
+                    setTimeout(() => {
+                        span.textContent = original;
+                    }, 2200);
+                }
+            }
+        }
+
+        // Copy booking message fallback
+        function copyBookingMessage() {
+            const message = buildBookingMessage();
+            copyText(message, 'تم نسخ رسالة الحجز! يمكنك لصقها في واتساب مباشرة');
+        }
+
+        // Generic safe clipboard helper
+        function copyText(text, successMessage) {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast(successMessage);
+        }
+
+        // 7. Copy Phone Number Safely (iFrame compatible)
+        function copyPhoneNumber() {
+            const phone = '01028556348';
+            copyText(phone, 'تم نسخ رقم التواصل: 01028556348');
+
+            const btnText = document.getElementById('copy-btn-text');
+            btnText.textContent = 'تم النسخ!';
+
+            setTimeout(() => {
+                btnText.textContent = 'نسخ الرقم';
+            }, 2500);
+        }
+
+        // 8. Toast Notification Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // 9. Poster Lightbox Modal Controls (Landing Screen Only)
+        function openPosterModal() {
+            const modal = document.getElementById('poster-lightbox-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closePosterModal() {
+            const modal = document.getElementById('poster-lightbox-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+    </script>
+</body>
+</html>
